@@ -1,18 +1,21 @@
 import React from "react";
 import { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Signup = () => {
-  const [loginData, setLoginData] = useState({});
+  const [signUpData, setSignUpData] = useState({});
   const [error, setError] = useState({});
+  const Navigate = useNavigate();
 
   const handleChange = (e) => {
     let { name, value } = e.target;
-    setLoginData({ ...loginData, [name]: value });
+    setSignUpData({ ...signUpData, [name]: value });
   };
 
   const handleClick = (e) => {
     e.preventDefault();
-    handleValidate(loginData);
+    handleValidate(signUpData);
   };
 
   const handleValidate = (loginData) => {
@@ -33,7 +36,30 @@ const Signup = () => {
     setError(formError);
 
     if (Object.keys(formError).length === 0) {
-      console.log("api data:", loginData);
+      
+      axios.post("http://localhost:3000/api/signup",signUpData).then((res)=>{
+        
+        console.log(res.data)
+        let {success, message ,token } = res.data
+        
+        if(success){
+          alert(message)
+          localStorage.setItem("auth_token", token)
+          Navigate("/panel/dashboard");
+          
+        }
+      
+        // alert(res.data)
+      }
+      ).catch((err)=>{
+        console.log(err.response.data)
+        let {success,message}= err.response.data
+        if(success===false){
+          
+          alert(message)
+        }
+      })
+      console.log("api data:", signUpData);
     }
   };
 
@@ -51,7 +77,7 @@ const Signup = () => {
               type="text"
               placeholder="Enter your name"
               className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-cyan-500"
-              name="fullname"
+              name="name"
               onChange={handleChange}
             />
           </div>

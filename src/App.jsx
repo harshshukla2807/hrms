@@ -1,6 +1,6 @@
 import React from "react";
-import Login from "./Components/Login";
-import SignUp from "./Components/SignUp";
+import Login from "./components/Login";
+import SignUp from "./components/Signup";
 
 import { Routes, Route } from "react-router-dom";
 import Panel from "./components/Admin/Panel";
@@ -12,6 +12,7 @@ import Setting from "./components/Admin/Pages/Setting";
 import Performance from "./components/Admin/Pages/Performance";
 import Reports from "./components/Admin/Pages/Reports";
 import LeaveRequest from "./components/Admin/Pages/LeaveRequest";
+import RequireAuth from "./components/RequireAuth";
 const App = () => {
   return (
     <Routes>
@@ -19,7 +20,11 @@ const App = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
 
-      <Route path="/panel" element={<Panel />}>
+      <Route path="/panel" element={
+        <RequireAuth>
+          <Panel />
+        </RequireAuth>
+        }>
         <Route index element={<Dashboard />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="employees" element={<Employees />} />

@@ -91,7 +91,7 @@ export default function Panel() {
             ))}
           </ul>
         </aside>
-
+            
         <Outlet />
     </div>
     </div>
